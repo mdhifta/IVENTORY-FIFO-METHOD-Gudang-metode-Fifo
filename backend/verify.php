@@ -2,8 +2,8 @@
 session_start();
 include('../database/config.php');
 
-$username = $_POST['username'];
-$password = $_POST['password'];
+$username = $mysqli->real_escape_string($_POST['username']);
+$password = $mysqli->real_escape_string($_POST['password']);
 
 #seleksi admin
 $query_admin = $mysqli->query("SELECT * FROM tb_admin WHERE username='$username' AND password='$password'");

@@ -1,5 +1,12 @@
 <?php
 include('../database/config.php');
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+if (empty($_SESSION['id_admin'])) {
+  header('Location:../index.php');
+  exit;
+}
 
 $nama_admin = $_POST['nadmin'];
 $username = $_POST['username'];
